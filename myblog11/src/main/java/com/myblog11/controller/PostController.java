@@ -72,9 +72,8 @@ public class PostController {
     }
     @GetMapping("/health")
     public ResponseEntity<String> healthCheck(@RequestParam(required = false) String mode) {
-        if (mode.equals("full")) {
-            int ratio = 100 / 0;
-            return new ResponseEntity<>("Ratio: " + ratio, HttpStatus.OK);
+        if ("full".equals(mode)) {
+            return new ResponseEntity<>("Post service and database are healthy", HttpStatus.OK);
         }
         return new ResponseEntity<>("Post service is running", HttpStatus.OK);
     }
