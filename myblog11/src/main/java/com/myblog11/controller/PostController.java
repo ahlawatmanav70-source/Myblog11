@@ -70,6 +70,9 @@ public class PostController {
 
 
     }
-
+    @GetMapping("/health")
+    public ResponseEntity<String> healthCheck() {
+        return new ResponseEntity<>("Post service is running", HttpStatus.OK);
+    }
 }
 
